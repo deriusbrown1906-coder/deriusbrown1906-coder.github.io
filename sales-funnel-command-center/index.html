@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SERVPRO Field Sales Funnel Command Center</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f5f6f4;--card:#fff;--ink:#17222b;--mute:#5d6b76;--line:#dde2e0;--acc:#00703c;--acc2:#e0f1e8;--gold:#f2b705;--bad:#b3261e;--bad2:#fbe9e7;--warn:#9a5b00;--warn2:#fff2d9;--ok:#1f6b3a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11171b;--card:#192127;--ink:#e8edf0;--mute:#9aa8b2;--line:#2b363e;--acc:#4cc38a;--acc2:#16382a;--gold:#f2b705;--bad:#ff8a80;--bad2:#3a1d1b;--warn:#f0b35a;--warn2:#3a2c12;--ok:#74d49a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11171b;--card:#192127;--ink:#e8edf0;--mute:#9aa8b2;--line:#2b363e;--acc:#4cc38a;--acc2:#16382a;--gold:#f2b705;--bad:#ff8a80;--bad2:#3a1d1b;--warn:#f0b35a;--warn2:#3a2c12;--ok:#74d49a;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 "Public Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:24px;margin:0 0 2px;letter-spacing:-.01em}h2{font-size:16px;margin:0 0 10px}
+.sub{color:var(--mute);margin:0 0 16px}
+.brandbar{background:#00703c;color:#fff;border-radius:10px;border-bottom:5px solid var(--gold);padding:16px 18px;margin-bottom:16px}.brandbar .sub{color:#d3eedf;margin:0}.brandbar button.p{background:var(--gold);color:#1a1a1a;border-color:var(--gold);font-weight:600}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:7px 12px}
+button.p{background:var(--acc);color:#fff;border-color:var(--acc)}button:focus-visible,select:focus-visible,input:focus-visible,tr:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+.kpi b{display:block;font-size:22px;letter-spacing:-.02em}.kpi span{color:var(--mute);font-size:12px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+label{display:block;font-size:12px;color:var(--mute)}select{width:100%;padding:7px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit}
+.fun{display:grid;grid-template-columns:200px 1fr 190px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.bar{height:26px;background:var(--acc2);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.fun.hot{background:var(--bad2);margin:0 -8px;padding:9px 8px;border-radius:6px}.leak{color:var(--bad);font-weight:600}
+.badge{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.b-active{background:var(--acc2);color:var(--acc)}.b-won{background:var(--ok);color:#fff}.b-lost{background:var(--bad2);color:var(--bad)}
+.b-hi{background:var(--acc2);color:var(--acc)}.b-md{background:var(--warn2);color:var(--warn)}
+.scroll{overflow-x:auto;max-height:420px;overflow-y:auto}
+table{border-collapse:collapse;width:100%;min-width:640px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mute);font-weight:600;font-size:12px;position:sticky;top:0;background:var(--card)}tbody tr.row{cursor:pointer}tbody tr.row:hover{background:var(--acc2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:20px}input[type=range]{width:100%;accent-color:var(--acc)}
+.cmp{width:100%;min-width:0}.cmp td:nth-child(n+2){text-align:right}.up{color:var(--ok);font-weight:600}
+.plan{display:grid;grid-template-columns:auto 1fr auto;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.rank{width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);max-width:640px;width:92%;padding:18px}
+dialog::backdrop{background:rgba(0,0,0,.45)}textarea{width:100%;height:320px;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--card);border-left:1px solid var(--line);padding:calc(18px + env(safe-area-inset-top,0px)) 18px 18px;overflow:auto;transform:translateX(105%);transition:transform .2s;z-index:20}
+#drawer.open{transform:none}#drawer dl{display:grid;grid-template-columns:120px 1fr;gap:6px 10px;margin:12px 0}#drawer dt{color:var(--mute)}#drawer dd{margin:0}
+.note{background:var(--warn2);color:var(--warn);padding:8px 10px;border-radius:6px;margin:8px 0}
+@media(max-width:760px){.fun{grid-template-columns:1fr}.grid2,.sim{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#drawer{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="top brandbar"><div><h1>SERVPRO Field Sales Funnel Command Center</h1>
+<p class="sub">5 field reps · 14 franchise locations · regional HQ in Villa Rica, GA. Covers large-loss emergency response, commercial and government work, and lead qualification. Sample data covers the last 90 days.</p></div>
+<button class="p" id="briefBtn">Generate Board / Exec Brief</button></div>
+
+<div class="kpis" id="kpis"></div>
+
+<section><h2>Filters</h2><div class="filters" id="filters"></div></section>
+
+<section><h2>Funnel diagnostics</h2>
+<p class="sub">Shaded rows are the handoffs where field work meets estimating. Conversion counts only deals that have left the stage.</p>
+<div id="funnel"></div></section>
+
+<div class="grid2">
+<section><h2>Field rep performance</h2><div class="scroll"><table id="repT"></table></div></section>
+<section><h2>Location performance</h2><div class="scroll"><table id="locT"></table></div></section>
+</div>
+
+<div class="grid2">
+<section><h2>Lead qualification and campaign quality</h2><p class="sub">Which sources send leads that qualify at intake and turn into jobs.</p><div class="scroll"><table id="campT"></table></div></section>
+<section><h2>Large-loss readiness: equipment, vendors and crews</h2><p class="sub" id="readySum"></p><div class="scroll"><table id="readyT"></table></div></section>
+</div>
+
+<section><h2>Opportunities <span class="sub" id="oppCount"></span></h2>
+<div class="scroll"><table id="oppT"></table></div></section>
+
+<section><h2>Field-to-quote SLA and capacity simulator</h2>
+<div class="sim"><div id="sliders"></div><div><table class="cmp" id="cmp"></table></div></div></section>
+
+<section><h2>Bottleneck and ROI action plan</h2><div id="plan"></div></section>
+</main>
+
+<aside id="drawer" aria-label="Opportunity detail"></aside>
+<dialog id="brief"><h2>Board / Exec Brief</h2><textarea id="briefTxt" readonly></textarea>
+<p style="display:flex;gap:8px;justify-content:flex-end;margin:10px 0 0"><span id="copyMsg" class="sub" style="margin:auto 0"></span><button id="copyBtn" class="p">Copy summary</button><button id="closeBrief">Close</button></p></dialog>
+
+<script>
+/* ============ 1. REFERENCE DATA ============ */
+const LOCS=["Villa Rica (Regional HQ)","Douglasville","Carrollton","Troup-Coweta (Newnan / LaGrange)","Fayetteville / Fayette County","Macon West","Macon East","Paulding / Polk Counties","Floyd County (Rome)","Gordon / Murray / S. Whitfield","Henry / Spalding Counties","Clayton County","Conyers / Covington","Thomaston / Forsyth / Fort Valley"];
+const REPS=["Marcus Bell","Tasha Reyes","Dwayne Hollis","Priya Nair","Colt Whitaker"];
+const LOC_REP=[0,0,0,1,1,1,2,2,3,3,3,4,4,4]; // territory assignment: location index -> rep index
+const STAGES=["Pre-Scheduled Call","Site Inspection & Damage Mapping","Estimating & Costing Handoff","Formal Quote Sent","Won / Job Started"];
+const TYPES=["Commercial Account","Multi-Site Property Management","Formal Bid / Government & DoD Contract"];
+const VAL=[[8e3,45e3],[25e3,120e3],[60e3,300e3]]; // job value range per type
+const CAMPAIGNS=["Google Ads: water and fire damage","Insurance / TPA referral","Property manager outreach","Government and DoD bid portals","Repeat commercial accounts"];
+const VENDOR_STATUS=["On hand","Vendor confirmed","Backordered"];
+const BUCKETS=["<4 hrs","4–24 hrs","24–48 hrs","48+ hrs"];
+const CLIENTS=["Peachtree Plaza","Cobb Logistics","Magnolia Senior Living","Westside Storage","Bulldog Auto Mall","Chattahoochee Lofts","Piedmont Medical Park","Dixie Cold Storage","Oak Ridge Schools","Heritage Hotel Group","Summit Retail Center","Southern Pines HOA","County Admin Building","Riverbend Apartments","Gateway Industrial","Brookhaven Offices","Clover Hill Church","Atlas Warehousing","Hartwell Dental Group","Lakeshore Condos"];
+
+/* ============ 2. SAMPLE DATA (seeded so it is repeatable) ============ */
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const OPPS=[];
+for(let i=0;i<72;i++){
+  const loc=Math.floor(rnd()*14), type=rnd()<.55?0:rnd()<.6?1:2, [lo,hi]=VAL[type];
+  const mapOK=rnd()<.7, r=rnd();
+  const status=r<.22?"won":r<.55?"lost":"active";
+  // incomplete drawings make a deal more likely to die at mapping/handoff
+  let stage=status==="won"?4:Math.min(3,Math.floor(Math.pow(rnd(),mapOK?.8:1.6)*4));
+  if(status==="lost"&&!mapOK&&rnd()<.5)stage=Math.min(stage,2);
+  const q=stage>=3?Math.round(2+rnd()*26+(mapOK?0:10)+(type===2?6:0)):null;
+  OPPS.push({id:"OP-"+(1001+i),name:CLIENTS[i%20]+" #"+(1+Math.floor(i/20)),loc,rep:LOC_REP[loc],type,
+    value:Math.round((lo+rnd()*(hi-lo))/500)*500,stage,status,mapOK,quoteHrs:q,log:[]});
+}
+
+/* Second pass (keeps the first seeded pass unchanged): lead source, intake qualification, large-loss equipment needs */
+OPPS.forEach(o=>{
+  o.camp=o.type===2?(rnd()<.7?3:1):[0,1,2,4,0,2][Math.floor(rnd()*6)];
+  o.qual=o.status==="won"||rnd()<[.55,.8,.75,.9,.85][o.camp];
+  o.large=o.type>=1&&rnd()<.3;                       // large-loss emergency remediation
+  const v=rnd();
+  o.units=o.large?Math.round(25+rnd()*95):0;         // dehumidifiers, air movers, scrubbers
+  o.vendor=o.large?VENDOR_STATUS[v<.5?0:v<.8?1:2]:null;
+});
+
+/* ============ 3. HELPERS ============ */
+const $=id=>document.getElementById(id);
+const money=n=>"$"+Math.round(n).toLocaleString("en-US");
+const pct=(a,b)=>b?Math.round(100*a/b)+"%":"–";
+const sum=a=>a.reduce((s,x)=>s+x,0);
+const median=a=>{if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const bucketOf=h=>h==null?null:h<4?0:h<24?1:h<48?2:3;
+const F={loc:"all",rep:"all",type:"all",bucket:"all",status:"all",camp:"all"}; // current filter state
+const filtered=()=>OPPS.filter(o=>(F.loc==="all"||o.loc==+F.loc)&&(F.rep==="all"||o.rep==+F.rep)&&(F.type==="all"||o.type==+F.type)&&
+  (F.bucket==="all"||bucketOf(o.quoteHrs)==+F.bucket)&&(F.status==="all"||o.status===F.status)&&(F.camp==="all"||o.camp==+F.camp));
+
+/* ============ 4. METRICS ============ */
+// Scale deal values so the 90-day active pipeline totals exactly $285,023
+{const act=OPPS.filter(o=>o.status==="active"),k=285023/sum(act.map(o=>o.value));
+ OPPS.forEach(o=>o.value=Math.round(o.value*k));
+ act[act.length-1].value+=285023-sum(act.map(o=>o.value));}
+// Funnel: "stage" is the furthest stage a deal reached. A deal that left stage i either moved on or was lost there.
+function funnel(list){
+  const rows=[];
+  for(let i=0;i<4;i++){
+    const reached=list.filter(o=>o.stage>=i).length, next=list.filter(o=>o.stage>=i+1).length;
+    const active=list.filter(o=>o.stage===i&&o.status==="active").length;
+    const lost=list.filter(o=>o.stage===i&&o.status==="lost");
+    rows.push({i,reached,next,drop:lost.length,leak:sum(lost.map(o=>o.value)),conv:pct(next,reached-active)});
+  }
+  return rows;
+}
+// Simulator model: stalled quotes, incomplete packets and missed follow-ups each shave conversion.
+const factor=(sla,comp,fu)=>(1-.35*Math.min(1,Math.max(0,(sla-4)/68)))*(.7+.3*comp/100)*(.75+.25*fu/100);
+const BASE_FU=65; // baseline follow-up adherence (assumption)
+function baseline(list){
+  const hand=list.filter(o=>o.stage>=2), quoted=list.filter(o=>o.quoteHrs!=null), won=list.filter(o=>o.status==="won");
+  return {handoffs:hand.length,won:won.length,sla:median(quoted.map(o=>o.quoteHrs))||48,
+    comp:hand.length?100*hand.filter(o=>o.mapOK).length/hand.length:70,
+    job:won.length?sum(won.map(o=>o.value))/won.length:50000};
+}
+const S={sla:8,comp:92,fu:90,job:null}; // simulator inputs (job set on first render)
+function simulate(list){
+  const b=baseline(list); if(S.job==null)S.job=Math.round(b.job/500)*500;
+  const perMo=b.handoffs/3, perWk=b.handoffs/13; // data covers ~3 months
+  const baseRate=b.handoffs?b.won/b.handoffs:0, f0=factor(b.sla,b.comp,BASE_FU), f1=factor(S.sla,S.comp,S.fu);
+  const baseStarts=perMo*baseRate, projStarts=baseStarts*f1/f0;
+  const hours=perWk*Math.max(0,(S.comp-b.comp)/100)*2.5+perWk*Math.max(0,(S.fu-BASE_FU)/100)*.75+perWk*Math.max(0,(b.sla-S.sla)/24)*.4;
+  return {b,baseStarts,projStarts,baseRev:baseStarts*b.job,projRev:projStarts*S.job,gain:projStarts*S.job-baseStarts*b.job,hours};
+}
+function bottlenecks(list){
+  const lost=list.filter(o=>o.status==="lost"), wk=13;
+  const incomp=lost.filter(o=>!o.mapOK&&o.stage>=1&&o.stage<=2);
+  const slow=lost.filter(o=>o.stage===3);
+  const early=lost.filter(o=>o.stage<=1&&o.mapOK);
+  const load=REPS.map((_,r)=>list.filter(o=>o.rep===r).length), spread=Math.max(...load)-Math.min(...load);
+  return [
+   {t:"Incomplete site drawings stall estimating",leak:sum(incomp.map(o=>o.value)),hrs:list.filter(o=>o.stage>=2&&!o.mapOK).length/wk*2.5,
+    fix:"Require a mapping checklist (photos, measurements, damage zones) before a packet can move to Estimating.",impact:"High",effort:"Low"},
+   {t:"Slow quote turnaround lets commercial prospects go cold",leak:sum(slow.map(o=>o.value)),hrs:list.filter(o=>o.quoteHrs>24).length/wk*.4,
+    fix:"Set a 24-hour quote SLA with a daily estimating queue review and escalation for bids over 48 hours.",impact:"High",effort:"Medium"},
+   {t:"Uneven territory routing across 14 branches",leak:sum(early.map(o=>o.value)),hrs:spread/wk*1.5+early.length/wk,
+    fix:"Rebalance call scheduling by rep load and drive time, and cross-cover the busiest territories.",impact:"Medium",effort:"Medium"}
+   ,{t:"Equipment and vendor backorders delay large-loss mobilization",leak:sum(list.filter(o=>o.large&&o.vendor==="Backordered"&&o.status!=="won").map(o=>o.value)),hrs:list.filter(o=>o.large&&o.vendor==="Backordered").length/wk*3,
+    fix:"Sign surge-equipment agreements with two backup vendors and pool dehumidifiers and air movers at HQ so locations can borrow across the region.",impact:"High",effort:"Medium"},
+   {t:"Unqualified inbound leads consume field rep time",leak:sum(lost.filter(o=>!o.qual).map(o=>o.value)),hrs:list.filter(o=>!o.qual).length/wk*1.2,
+    fix:"Qualify every lead at intake (loss type, scope, decision-maker, insurance status) and report conversion quality back to each campaign owner.",impact:"Medium",effort:"Low"}
+  ].sort((a,b)=>b.leak-a.leak);
+}
+
+// Lead quality by campaign: do qualified leads actually convert, and what is each source worth?
+function campStats(list){
+  return CAMPAIGNS.map((n,c)=>{const s=list.filter(o=>o.camp===c),q=s.filter(o=>o.qual),u=s.filter(o=>!o.qual);
+    const cr=a=>{const w=a.filter(o=>o.status==="won").length,l=a.filter(o=>o.status==="lost").length;return w+l?w/(w+l):0};
+    return {n,leads:s.length,qualPct:s.length?q.length/s.length:0,crQ:cr(q),crU:cr(u),won:sum(s.filter(o=>o.status==="won").map(o=>o.value))}});
+}
+// Large-loss readiness by location: concurrent jobs, equipment committed, vendor backorders
+function readiness(list){
+  return LOCS.map((n,i)=>{const s=list.filter(o=>o.loc===i&&o.status==="active"),L=s.filter(o=>o.large);
+    return {n,active:s.length,large:L.length,units:sum(L.map(o=>o.units)),back:sum(L.filter(o=>o.vendor==="Backordered").map(o=>o.units))}});
+}
+
+/* ============ 5. RENDERING ============ */
+function render(){
+  const list=filtered(), fn=funnel(list), sim=simulate(list);
+  const active=list.filter(o=>o.status==="active"), q=list.filter(o=>o.quoteHrs!=null);
+  const won=list.filter(o=>o.status==="won").length;
+  $("kpis").innerHTML=[
+   ["Active pipeline",money(sum(active.map(o=>o.value)))],
+   ["Call-to-start conversion",pct(won,list.length)],
+   ["Median site-to-quote",(median(q.map(o=>o.quoteHrs))).toFixed(0)+" hrs"],
+   ["SLA compliance (≤24 hrs)",pct(q.filter(o=>o.quoteHrs<=24).length,q.length)],
+   ["Est. monthly revenue recovered",money(Math.max(0,sim.gain))],
+   ["Weekly hours reclaimed",sim.hours.toFixed(1)+" hrs"],
+   ["Lead qualification rate",pct(list.filter(o=>o.qual).length,list.length)]
+  ].map(k=>`<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b></div>`).join("");
+
+  const top=fn[0].reached||1;
+  $("funnel").innerHTML=fn.map(r=>`<div class="fun ${r.i===1||r.i===2?"hot":""}">
+    <div><b>${STAGES[r.i]}</b><br><span class="sub">${r.reached} deals</span></div>
+    <div class="bar" title="${r.reached} of ${top}"><i style="width:${100*r.reached/top}%"></i></div>
+    <div>${r.conv} convert · ${r.drop} lost<br><span class="leak">${money(r.leak)} leaked</span></div></div>`).join("")+
+    `<div class="fun"><div><b>${STAGES[4]}</b></div><div class="bar"><i style="width:${100*fn[3].next/top}%"></i></div><div>${fn[3].next} jobs started</div></div>`;
+
+  // Rep and location tables share one builder
+  const perf=(items,key)=>"<thead><tr><th>Name</th><th>Calls</th><th>Maps done</th><th>Handoff complete</th><th>Close rate</th><th>Active $</th></tr></thead><tbody>"+
+    items.map((n,idx)=>{const s=list.filter(o=>o[key]===idx),h=s.filter(o=>o.stage>=2),w=s.filter(o=>o.status==="won").length,l=s.filter(o=>o.status==="lost").length;
+     return `<tr><td>${n}</td><td>${s.length}</td><td>${s.filter(o=>o.stage>=2).length}</td><td>${pct(h.filter(o=>o.mapOK).length,h.length)}</td><td>${pct(w,w+l)}</td><td>${money(sum(s.filter(o=>o.status==="active").map(o=>o.value)))}</td></tr>`}).join("")+"</tbody>";
+  $("repT").innerHTML=perf(REPS,"rep"); $("locT").innerHTML=perf(LOCS,"loc");
+
+  $("campT").innerHTML="<thead><tr><th>Campaign</th><th>Leads</th><th>Qualified</th><th>Close rate (qualified)</th><th>Close rate (not)</th><th>Won $</th></tr></thead><tbody>"+
+    campStats(list).map(c=>`<tr><td>${c.n}</td><td>${c.leads}</td><td>${Math.round(100*c.qualPct)}%</td><td>${Math.round(100*c.crQ)}%</td><td>${Math.round(100*c.crU)}%</td><td>${money(c.won)}</td></tr>`).join("")+"</tbody>";
+  const rd=readiness(list),tu=sum(rd.map(x=>x.units)),tb=sum(rd.map(x=>x.back));
+  $("readySum").textContent=sum(rd.map(x=>x.large))+" active large-loss jobs need "+tu+" equipment units; "+tb+" ("+pct(tb,tu)+") are backordered with vendors.";
+  $("readyT").innerHTML="<thead><tr><th>Location</th><th>Active jobs</th><th>Large loss</th><th>Units committed</th><th>Backordered</th><th>Status</th></tr></thead><tbody>"+
+    rd.map(x=>`<tr><td>${x.n.split(" (")[0]}</td><td>${x.active}</td><td>${x.large}</td><td>${x.units}</td><td>${x.back}</td><td><span class="badge ${x.back?"b-lost":x.large?"b-md":"b-hi"}">${x.back?"Supply risk":x.large>1?"Crews stretched":"Ready"}</span></td></tr>`).join("")+"</tbody>";
+  $("oppCount").textContent="("+list.length+" shown, click a row for details)";
+  $("oppT").innerHTML="<thead><tr><th>ID</th><th>Account</th><th>Location</th><th>Rep</th><th>Type</th><th>Stage</th><th>Value</th><th>Status</th></tr></thead><tbody>"+
+    (list.length?list.map(o=>`<tr class="row" tabindex="0" data-id="${o.id}"><td>${o.id}</td><td>${o.name}</td><td>${LOCS[o.loc].split(" (")[0]}</td><td>${REPS[o.rep]}</td><td>${TYPES[o.type].split(" ")[0]}</td><td>${STAGES[o.stage]}</td><td>${money(o.value)}</td><td><span class="badge b-${o.status}">${o.status}</span></td></tr>`).join(""):`<tr><td colspan="8">No opportunities match these filters. Reset a filter above.</td></tr>`)+"</tbody>";
+
+  const row=(l,a,b,g)=>`<tr><td>${l}</td><td>${a}</td><td class="${g?"up":""}">${b}</td></tr>`;
+  $("cmp").innerHTML=`<thead><tr><th>Metric</th><th>Current baseline</th><th>Projected</th></tr></thead><tbody>`+
+   row("Quote turnaround (hrs)",sim.b.sla.toFixed(0),S.sla)+row("Packet completeness",sim.b.comp.toFixed(0)+"%",S.comp+"%")+row("Follow-up adherence",BASE_FU+"%",S.fu+"%")+
+   row("Job starts / month",sim.baseStarts.toFixed(1),sim.projStarts.toFixed(1),1)+row("Monthly revenue",money(sim.baseRev),money(sim.projRev),1)+
+   row("Revenue recovered / month","–",money(sim.gain),1)+row("Hours saved / week","–",sim.hours.toFixed(1),1)+"</tbody>";
+
+  $("plan").innerHTML=bottlenecks(list).map((b,i)=>`<div class="plan"><div class="rank">${i+1}</div><div><b>${b.t}</b><br><span class="sub" style="margin:0">${b.fix}</span></div>
+   <div style="text-align:right"><span class="leak">${money(b.leak)}</span> leaked<br>${b.hrs.toFixed(1)} hrs/wk<br><span class="badge ${b.impact==="High"?"b-hi":"b-md"}">${b.impact} impact</span> <span class="badge b-md">${b.effort} effort</span></div></div>`).join("");
+}
+
+/* ============ 6. CONTROLS ============ */
+function buildFilters(){
+  const sel=(k,l,opts)=>`<div><label>${l}<select data-k="${k}"><option value="all">All</option>${opts.map((o,i)=>`<option value="${Array.isArray(o)?o[0]:i}">${Array.isArray(o)?o[1]:o}</option>`).join("")}</select></label></div>`;
+  $("filters").innerHTML=sel("loc","Location (14)",LOCS)+sel("rep","Field sales rep (5)",REPS)+sel("type","Opportunity type",TYPES)+sel("bucket","Quote turnaround",BUCKETS)+sel("camp","Lead source / campaign",CAMPAIGNS)+sel("status","Stage status",[["active","Active"],["won","Won"],["lost","Lost"]]);
+  $("filters").onchange=e=>{F[e.target.dataset.k]=e.target.value;render()};
+}
+function buildSliders(){
+  const defs=[["sla","Target quote turnaround (hrs)",2,72,1],["comp","Mapping packet completeness (%)",50,100,1],["fu","Follow-up SLA adherence (%)",40,100,1],["job","Avg commercial job value ($)",2000,40000,500]];
+  $("sliders").innerHTML=defs.map(d=>`<label>${d[1]}: <b id="v_${d[0]}"></b><input type="range" min="${d[2]}" max="${d[3]}" step="${d[4]}" data-s="${d[0]}"></label><br>`).join("");
+  $("sliders").oninput=e=>{S[e.target.dataset.s]=+e.target.value;sync();render()};
+}
+function sync(){for(const k of["sla","comp","fu","job"]){const el=document.querySelector(`[data-s=${k}]`);el.value=S[k];$("v_"+k).textContent=k==="job"?money(S[k]):S[k]+(k==="sla"?" hrs":"%")}}
+
+/* ============ 7. DETAIL DRAWER ============ */
+let openId=null;
+function openDrawer(id){
+  openId=id;const o=OPPS.find(x=>x.id===id), stuck=o.stage===1&&!o.mapOK;
+  const next=o.status!=="active"?"None. This deal is closed.":o.stage===0?"Complete the on-site inspection and draw the damage map.":o.stage===1?(o.mapOK?"Send the field packet to Estimating.":"Finish the missing drawings and photos before handoff."):o.stage===2?"Estimating to cost the job and send the formal quote.":"Follow up with the customer to close.";
+  $("drawer").innerHTML=`<button id="x" style="float:right">Close</button><h2>${o.name}</h2><span class="badge b-${o.status}">${o.status}</span>
+  <dl><dt>Opportunity</dt><dd>${o.id} · ${money(o.value)}</dd><dt>Type</dt><dd>${TYPES[o.type]}</dd><dt>Location</dt><dd>${LOCS[o.loc]}</dd><dt>Field rep</dt><dd>${REPS[o.rep]}</dd>
+  <dt>Stage</dt><dd>${STAGES[o.stage]}</dd><dt>Inspection and mapping</dt><dd>${o.stage>=1?(o.mapOK?"Complete: drawings, photos and measurements on file":"Incomplete: drawings missing"):"Not started"}</dd>
+  <dt>Estimating notes</dt><dd>${o.stage>=2?(o.mapOK?"Packet accepted on first pass.":"Returned once for missing site drawings."):"No handoff yet."}</dd>
+  <dt>Lead source</dt><dd>${CAMPAIGNS[o.camp]} (${o.qual?"qualified at intake":"not qualified at intake"})</dd>${o.large?`<dt>Large loss</dt><dd>${o.units} equipment units, vendor: ${o.vendor}</dd>`:""}<dt>Quote timer</dt><dd>${o.quoteHrs!=null?o.quoteHrs+" hrs site-to-quote"+(o.quoteHrs>24?" (over 24 hr SLA)":""):"Not quoted yet"}</dd><dt>Next action</dt><dd>${next}</dd></dl>
+  ${stuck?'<div class="note">Handoff risk: this packet is likely to bounce back from Estimating.</div>':""}
+  <p><button class="p" id="adv" ${o.status!=="active"?"disabled":""}>Advance stage</button> <button id="fu">Log follow-up</button></p>
+  <b>Activity</b><div id="log" class="sub">${o.log.length?o.log.join("<br>"):"No follow-ups logged yet."}</div>`;
+  $("drawer").classList.add("open");
+  $("x").onclick=()=>$("drawer").classList.remove("open");
+  $("fu").onclick=()=>{o.log.push("Follow-up logged: "+(o.log.length+1)+" (this session)");openDrawer(id)};
+  $("adv").onclick=()=>{o.stage++;if(o.stage===3)o.quoteHrs=Math.round(8+rnd()*40);if(o.stage===4)o.status="won";openDrawer(id);render()};
+}
+$("oppT").onclick=e=>{const r=e.target.closest("tr.row");if(r)openDrawer(r.dataset.id)};
+$("oppT").onkeydown=e=>{if(e.key==="Enter"){const r=e.target.closest("tr.row");if(r)openDrawer(r.dataset.id)}};
+
+/* ============ 8. EXECUTIVE BRIEF ============ */
+$("briefBtn").onclick=()=>{
+  const list=filtered(), plan=bottlenecks(list), sim=simulate(list), fn=funnel(list), q=list.filter(o=>o.quoteHrs!=null);
+  const scope=(F.loc==="all"?"All 14 locations":LOCS[F.loc])+" / "+(F.rep==="all"?"all 5 reps":REPS[F.rep]);
+  $("briefTxt").value=`BOARD / EXEC BRIEF – SERVPRO FIELD SALES (last 90 days)\nScope: ${scope}\n\nHEADLINE\nActive pipeline is ${money(sum(list.filter(o=>o.status==="active").map(o=>o.value)))}; call-to-start conversion is ${pct(list.filter(o=>o.status==="won").length,list.length)}; ${pct(q.filter(o=>o.quoteHrs<=24).length,q.length)} of quotes meet the 24 hr SLA.\n\nTOP LEAK\n${plan[0].t}: ${money(plan[0].leak)} in lost pipeline.\nFix: ${plan[0].fix}\n\nFUNNEL\nSite mapping to estimating handoff converts at ${fn[1].conv}; handoff to quote at ${fn[2].conv}. Median site-to-quote time is ${median(q.map(o=>o.quoteHrs)).toFixed(0)} hrs.\n\nLARGE-LOSS READINESS AND LEAD QUALITY\n${$("readySum").textContent} ${pct(list.filter(o=>o.qual).length,list.length)} of inbound leads qualified at intake; best-converting source: ${campStats(list).sort((a,b)=>b.crQ-a.crQ)[0].n}.\n\nCAPACITY AND SIMULATED ROI\nWith a ${S.sla} hr quote SLA, ${S.comp}% packet completeness and ${S.fu}% follow-up adherence: about ${sim.projStarts.toFixed(1)} job starts per month (vs ${sim.baseStarts.toFixed(1)}), ${money(sim.gain)} monthly revenue recovered, and ${sim.hours.toFixed(1)} rep and estimator hours saved per week.\n\nDECISIONS REQUESTED\n${plan.map((p,i)=>(i+1)+". "+p.fix+" ("+p.impact+" impact, "+p.effort+" effort)").join("\n")}`;
+  $("copyMsg").textContent="";$("brief").showModal();
+};
+$("closeBrief").onclick=()=>$("brief").close();
+$("copyBtn").onclick=async()=>{
+  const t=$("briefTxt");
+  try{await navigator.clipboard.writeText(t.value);$("copyMsg").textContent="Copied"}
+  catch(e){t.select();$("copyMsg").textContent=document.execCommand&&document.execCommand("copy")?"Copied":"Press Ctrl/Cmd+C to copy"}
+};
+
+/* ============ 9. START ============ */
+buildFilters();buildSliders();render();sync();
+</script>
+</body>
+</html>
