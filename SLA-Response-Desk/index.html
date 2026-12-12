@@ -5,7 +5,7 @@
 <title>Multi-Channel SLA, Fulfillment & Response Desk</title>
 <meta name="claude:search" content="Operations dashboard for a multi-channel seller across Squarespace, TikTok DMs, Instagram DMs and Etsy. Track fulfillment SLA timers, a customer response inbox with Pirate Ship tracking duplicate suppression, and an inventory reorder queue. Includes an impact simulator and an exportable executive brief. Ecommerce operations workflow tool.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&display=swap">
 <style>
 :root{--bg:#f5f6f8;--card:#fff;--ink:#16202e;--mute:#5d6b7e;--line:#e1e5ec;--acc:#0e7c86;--accbg:#e1f3f4;
 --ok:#1b7f4b;--okbg:#e2f4ea;--warn:#a96100;--warnbg:#fdf0d9;--bad:#b3261e;--badbg:#fbe4e2;--gray:#eceff3;
@@ -15,15 +15,41 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:1200px;margin:0 auto;padding:20px 16px 60px}
-header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-end;margin-bottom:16px}
-h1{font-size:22px;margin:0;letter-spacing:-.01em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px 60px}
 .sub{color:var(--mute);font-size:13px;margin-top:2px}
 button{font:inherit;cursor:pointer}
 .btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:8px;font-weight:600;font-size:13px}
 .btn:hover{border-color:var(--acc)}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
 :root[data-theme="dark"] .btn.pri{color:#06262a}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2{font-family:"Source Serif 4",Georgia,serif}
+:root{--navy:#0f1d33;--navy2:#17294a}
+.top{position:sticky;top:0;z-index:15;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.12)}
+.top-in{max-width:1200px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:20px}
+.brand{color:#fff;text-decoration:none;font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:16px;white-space:nowrap}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+.links a{color:#c9d4e6;text-decoration:none;font-size:13px;font-weight:600;padding:6px 10px;border-radius:6px;white-space:nowrap}
+.links a:hover{background:rgba(255,255,255,.1);color:#fff}
+.top .btn.pri{background:#fff;border-color:#fff;color:var(--navy);white-space:nowrap}
+.top .btn.pri:hover{background:#dff3f4}
+@media(max-width:900px){.brand{display:none}.links{margin-left:0}.top-in{gap:10px}}
+.hero{background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:44px 0 78px}
+.hero-in{max-width:1200px;margin:0 auto;padding:0 16px}
+.hero h1{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:0 0 10px;letter-spacing:-.01em;max-width:820px}
+.lede{margin:0 0 24px;color:#b9c7dc;max-width:760px;font-size:15px}
+.hero .intro{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-left:4px solid #7fd6dc;margin:0}
+.hero .intro>div+div{background:rgba(255,255,255,.06);border-left:1px solid rgba(255,255,255,.14)}
+.hero .intro h2{color:#7fd6dc;font-size:15px}
+.hero .intro p{color:#e6edf8}
+@media(max-width:760px){.hero .intro>div+div{border-left:0;border-top:1px solid rgba(255,255,255,.14)}}
+#kpis{margin-top:-46px;position:relative;margin-bottom:34px}
+h2.sec{font-size:24px;margin:40px 0 4px;padding-top:6px;letter-spacing:-.01em}
+p.secsub{margin:0 0 16px;color:var(--mute);max-width:760px}
+.band{scroll-margin-top:68px}
+.wrap section.card,.wrap .grid2{margin-top:0!important}
+.foot{margin-top:44px;padding:18px 0 0;border-top:1px solid var(--line);color:var(--mute);font-size:12px}
 .intro{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;margin-bottom:14px;overflow:hidden}
 .intro>div{padding:14px 18px}
 .intro>div+div{background:var(--accbg);border-left:1px solid var(--line)}
@@ -34,7 +60,7 @@ button{font:inherit;cursor:pointer}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 .kpi b{display:block;font-size:26px;letter-spacing:-.02em;line-height:1.1}
 .kpi span{font-size:12px;color:var(--mute)}
-.kpi.hero{border-color:var(--acc);background:var(--accbg)}
+.kpi.lead{border-color:var(--acc);background:var(--accbg)}
 .bar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:14px}
 .bar label{font-size:12px;color:var(--mute);display:flex;gap:6px;align-items:center}
 select{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
@@ -94,20 +120,23 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </style>
 </head>
 <body>
+<nav class="top" aria-label="Page sections"><div class="top-in">
+  <a class="brand" href="#top">Multi-Channel SLA, Fulfillment &amp; Response Desk</a>
+  <div class="links"><a href="#queues">Queues</a><a href="#channels">Channels</a><a href="#shipping">Shipping Cost</a><a href="#simulator">Simulator</a><a href="#actions">Action Plan</a></div>
+  <button class="btn pri" id="briefBtn">Board &amp; Executive Brief</button>
+</div></nav>
+<header class="hero" id="top"><div class="hero-in">
+  <h1>Multi-Channel SLA, Fulfillment &amp; Response Desk</h1>
+  <p class="lede">Squarespace (website), TikTok DMs and Instagram DMs (invoiced orders), and Etsy in one view. All customer information has been adjusted for privacy purposes.</p>
+  <section class="intro" aria-label="Purpose of this tool">
+    <div><h2>The problem</h2><p>Orders and messages arrive from four places: the website, TikTok DMs, Instagram DMs and Etsy. Each has its own inbox and its own deadline, so late shipments and slow replies go unseen. Customers get answered twice, once by us and once by a Pirate Ship tracking email. Popular items run out before anyone notices.</p></div>
+    <div><h2>What this solves</h2><p>One screen shows every channel. It counts down each order's dispatch deadline, lists the messages that need a real reply, and hides tracking questions Pirate Ship already answered. It flags items to reorder before they sell out, and it tracks shipping cost. Use it to see what needs attention first and how much time it saves.</p></div>
+  </section>
+</div></header>
 <div class="wrap">
-<header>
-  <div><h1>Multi-Channel SLA, Fulfillment & Response Desk</h1>
-  <div class="sub">Squarespace (website) · TikTok DMs and Instagram DMs (invoiced orders) · Etsy. All customer information has been adjusted for privacy purposes.</div></div>
-  <button class="btn pri" id="briefBtn">Board and executive brief</button>
-</header>
-
-<section class="intro" aria-label="Purpose of this tool">
-  <div><h2>The problem</h2><p>Orders and messages arrive from four places: the website, TikTok DMs, Instagram DMs and Etsy. Each has its own inbox and its own deadline, so late shipments and slow replies go unseen. Customers get answered twice, once by us and once by a Pirate Ship tracking email. Popular items run out before anyone notices.</p></div>
-  <div><h2>What this solves</h2><p>One screen shows every channel. It counts down each order's dispatch deadline, lists the messages that need a real reply, and hides tracking questions Pirate Ship already answered. It flags items to reorder before they sell out, and it tracks shipping cost. Use it to see what needs attention first and how much time it saves.</p></div>
-</section>
-
 <section class="kpis" id="kpis" aria-label="Key metrics"></section>
 
+<div class="band" id="queues"><h2 class="sec">Operations Queues</h2><p class="secsub">Work the three queues in order: dispatch deadlines first, then customer replies, then stock. Use the filters to focus on one channel or one status.</p>
 <section class="bar" aria-label="Global filters">
   <label>Channel <select id="fCh"><option>All Channels</option><option>Squarespace</option><option>TikTok DMs</option><option>Instagram DMs</option><option>Etsy</option></select></label>
   <label>SLA status <select id="fSla"><option>All</option><option>Healthy</option><option>At Risk</option><option>Breached</option></select></label>
@@ -115,10 +144,11 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </section>
 
 <div class="tabs" role="tablist" id="tabs"></div>
-<div id="view"></div>
+<div id="view"></div></div>
 
-<section class="card" id="chHealth" style="margin-top:22px"></section>
-<section class="card" id="shipCost" style="margin-top:22px"></section>
+<div class="band" id="channels"><h2 class="sec">Channel Health</h2><p class="secsub">How each channel is performing against its own dispatch rule and response targets.</p><section class="card" id="chHealth"></section></div>
+<div class="band" id="shipping"><h2 class="sec">Shipping Cost</h2><p class="secsub">Monthly Pirate Ship spend across USPS and UPS, based on revenue and shipping share.</p><section class="card" id="shipCost"></section></div>
+<h2 class="sec band" id="simulator">Impact and Action Plan</h2><p class="secsub">Model what faster responses, deduplication and safety stock are worth, and see which problems to fix first.</p>
 <section class="grid2">
   <div class="card">
     <h2>SLA and automation impact simulator</h2>
@@ -126,12 +156,13 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
     <div id="sliders"></div>
     <div id="cmp"></div>
   </div>
-  <div class="card">
+  <div class="card band" id="actions">
     <h2>Bottleneck and action plan</h2>
     <p class="sub">Ranked live from the queues above by operational impact.</p>
     <ol class="plan" id="plan"></ol>
   </div>
 </section>
+<div class="foot">Demo data for illustration. All customer information has been adjusted for privacy purposes. Shipping figures use stated assumptions.</div>
 </div>
 
 <div class="scrim" id="scrim"></div>
@@ -270,7 +301,7 @@ function renderKpis(){
    [exc,"Open high-priority exceptions"],
    [alerts,"Active reorder alerts"],
    [sim.hours+" hrs","Weekly admin hours reclaimed"]
-  ].map(k=>`<div class="kpi ${k[2]?"hero":""}"><b class="mono">${k[0]}</b><span>${k[1]}</span></div>`).join("");
+  ].map(k=>`<div class="kpi ${k[2]?"lead":""}"><b class="mono">${k[0]}</b><span>${k[1]}</span></div>`).join("");
 }
 
 function renderTabs(){
@@ -336,7 +367,7 @@ function renderPlan(){
 // Per-channel health roll-up: order compliance, open inbox load, breached messages, suppressed duplicates.
 function renderChannels(){
   const chs=["Squarespace","TikTok DMs","Instagram DMs","Etsy"];
-  $("chHealth").innerHTML=`<h2>Channel health</h2><p class="sub">Every channel side by side, regardless of the filters above.</p><div class="tablebox" style="border:0"><table><tr><th>Channel</th><th>Dispatch rule</th><th>Orders</th><th>Dispatch compliance</th><th>Open messages</th><th>Breached</th><th>Duplicates suppressed</th></tr>`+
+  $("chHealth").innerHTML=`<p class="sub">Every channel side by side, regardless of the filters above.</p><div class="tablebox" style="border:0"><table><tr><th>Channel</th><th>Dispatch rule</th><th>Orders</th><th>Dispatch compliance</th><th>Open messages</th><th>Breached</th><th>Duplicates suppressed</th></tr>`+
   chs.map(c=>{const o=orders.filter(x=>x.ch===c),p=o.length?Math.round(o.filter(x=>orderStatus(x)!=="Breached").length/o.length*100):100;
    const m=msgs.filter(x=>x.ch===c&&!x.done&&!x.dup),b=m.filter(x=>msgStatus(x)==="Breached").length,d=msgs.filter(x=>x.ch===c&&x.dup).length,col=p>=SLA_TARGET?"var(--ok)":p>=80?"var(--warn)":"var(--bad)";
    return `<tr><td><b>${c}</b></td><td class="sub">${SLA_RULES[c].note}</td><td class="mono">${o.length}</td><td><div style="display:flex;align-items:center;gap:8px"><div style="flex:1;min-width:70px;height:8px;background:var(--gray);border-radius:4px"><div style="width:${p}%;height:100%;background:${col};border-radius:4px"></div></div><span class="mono">${p}%</span></div></td><td class="mono">${m.length}</td><td>${b?`<span class="badge b-bad">${b}</span>`:`<span class="badge b-ok">0</span>`}</td><td class="mono">${d}</td></tr>`}).join("")+`</table></div>`;
@@ -359,7 +390,7 @@ function shipModel(){
 }
 function renderShipControls(){
   const f=[["rev","Annual revenue","$",50000,500000,5000],["pct","Shipping as % of revenue","%",2,15,.5],["usps","USPS share of spend","%",0,100,5],["discount","Assumed Pirate Ship discount vs retail","%",0,60,1]];
-  $("shipCost").innerHTML=`<h2>Pirate Ship cost analysis</h2><p class="sub">Monthly shipping spend across USPS and UPS labels. Demo assumptions: $150k annual revenue, 7% on shipping.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 18px">`+
+  $("shipCost").innerHTML=`<p class="sub">Demo assumptions: $150k annual revenue, 7% on shipping. Adjust the sliders to test other scenarios.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 18px">`+
   f.map(x=>`<div class="sl"><label for="sh_${x[0]}">${x[1]}</label><b class="mono" id="shv_${x[0]}"></b><input type="range" id="sh_${x[0]}" data-sh="${x[0]}" min="${x[3]}" max="${x[4]}" step="${x[5]}" value="${SHIP[x[0]]}"></div>`).join("")+`</div><div id="shipOut"></div>`;
 }
 function renderShip(){
@@ -430,10 +461,10 @@ function briefPoints(){
   ];
 }
 function briefText(){
-  return "BOARD AND EXECUTIVE BRIEF\nChannels: Squarespace (website), TikTok DMs, Instagram DMs, Etsy\n\n"+briefPoints().map(p=>p.h.toUpperCase()+"\n"+p.t).join("\n\n");
+  return "BOARD & EXECUTIVE BRIEF\nChannels: Squarespace (website), TikTok DMs, Instagram DMs, Etsy\n\n"+briefPoints().map(p=>p.h.toUpperCase()+"\n"+p.t).join("\n\n");
 }
 function openBrief(){
-  $("modalBox").innerHTML=`<h2 style="margin-top:0">Board and executive brief</h2><p class="sub">The one-minute version. Every point below updates from the live queues and sliders.</p>`+
+  $("modalBox").innerHTML=`<h2 style="margin-top:0">Board &amp; Executive Brief</h2><p class="sub">The one-minute version. Every point below updates from the live queues and sliders.</p>`+
    briefPoints().map(p=>`<div style="padding:10px 0;border-top:1px solid var(--line)"><b>${p.h}</b><div style="margin-top:2px">${p.t}</div></div>`).join("")+
    `<textarea id="bt" readonly aria-label="Copyable brief" style="position:absolute;left:-9999px;height:1px"></textarea><div class="acts"><button class="btn pri" id="copyBtn">Copy brief</button><button class="btn" data-close>Close</button></div>`;
   $("bt").value=briefText();$("modal").classList.add("on");
