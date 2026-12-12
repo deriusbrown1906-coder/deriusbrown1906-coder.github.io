@@ -36,3 +36,17 @@ Personal site and projects, live at [dpbrownai.com](https://dpbrownai.com).
 - Ranks bottlenecks by dollars leaked and generates a board / exec brief.
 
 **How it works:** single HTML file, vanilla JavaScript, no build step. All figures come from seeded sample data, not real customer records.
+
+### Multi-Channel SLA, Fulfillment & Response Desk
+[Live demo](https://dpbrownai.com/SLA-Response-Desk/) · code in [`/SLA-Response-Desk`](./SLA-Response-Desk)
+
+**The problem:** orders and messages arrive from the website, TikTok DMs, Instagram DMs and Etsy, each with its own inbox and deadline. Late shipments and slow replies go unseen, customers get answered twice (once by us, once by a Pirate Ship tracking email), and popular items sell out before anyone notices.
+
+**What it does:**
+- Counts down each order's dispatch deadline and flags On Track, At Risk and Breached.
+- Lists messages that need a real reply and hides tracking questions Pirate Ship already answered.
+- Flags SKUs to reorder from sales velocity, lead time and a safety buffer.
+- Models monthly Pirate Ship shipping spend (USPS and UPS).
+- Simulates SLA and automation impact and generates a one-minute board and executive brief.
+
+All customer information is adjusted for privacy; data is demo data.
