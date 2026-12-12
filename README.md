@@ -5,7 +5,7 @@ Personal site and projects, live at [dpbrownai.com](https://dpbrownai.com).
 ## Projects
 
 ### Commercial Signed-to-Start Readiness & Handoff Tracker
-[Live demo](https://dpbrownai.com/signed-to-start-tracker/) · code in [`/signed-to-start-tracker`](./signed-to-start-tracker)
+[Live demo](https://dpbrownai.com/commercial-readiness-tracker/) · code in [`/commercial-readiness-tracker`](./commercial-readiness-tracker)
 
 **The problem:** a signed commercial contract earns nothing until the first service visit happens. Deals stall on small, fixable things (a missing insurance certificate, no gate code, a branch that never booked the visit) and nobody notices until the start date has slipped.
 
