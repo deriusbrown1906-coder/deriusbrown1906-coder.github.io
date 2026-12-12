@@ -22,3 +22,17 @@ Personal site and projects, live at [dpbrownai.com](https://dpbrownai.com).
 - One array of account objects is the source of truth, and every view re-renders from it.
 - Readiness % = completed checks ÷ 4. Status is derived from readiness, flagged blockers, days to the start date and days since signed.
 - Uploads are read in the browser with [SheetJS](https://sheetjs.com/). Accounts are matched by name (update) or added (new), and invalid rows are skipped with a reason.
+
+### Field Sales Funnel Command Center
+[Live demo](https://dpbrownai.com/sales-funnel-command-center/) · code in [`/sales-funnel-command-center`](./sales-funnel-command-center)
+
+**The problem:** a field sales team loses deals at the handoffs: incomplete site drawings stall estimating, slow quotes let prospects go cold, and large-loss jobs wait on equipment and vendors.
+
+**What it does:**
+- Shows a stage-by-stage funnel with conversion, drop-off and leaked dollars, filterable by location, rep, opportunity type, quote turnaround, status and lead campaign.
+- Compares 5 field reps and 14 locations, and opens a detail drawer per opportunity.
+- Tracks large-loss equipment and vendor readiness by location, and lead qualification quality by campaign.
+- Simulates quote SLA, packet completeness and follow-up changes to project recovered revenue and hours saved.
+- Ranks bottlenecks by dollars leaked and generates a board / exec brief.
+
+**How it works:** single HTML file, vanilla JavaScript, no build step. All figures come from seeded sample data, not real customer records.
