@@ -24,7 +24,7 @@ Personal site and projects, live at [dpbrownai.com](https://dpbrownai.com).
 - Uploads are read in the browser with [SheetJS](https://sheetjs.com/). Accounts are matched by name (update) or added (new), and invalid rows are skipped with a reason.
 
 ### Field Sales Funnel Command Center
-[Live demo](https://dpbrownai.com/sales-funnel-command-center/) · code in [`/sales-funnel-command-center`](./sales-funnel-command-center)
+[Live demo](https://dpbrownai.com/sales-command-center/) · code in [`/sales-command-center`](./sales-command-center)
 
 **The problem:** a field sales team loses deals at the handoffs: incomplete site drawings stall estimating, slow quotes let prospects go cold, and large-loss jobs wait on equipment and vendors.
 
